@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b0ij8nsu88gfl"]
+
+[ext_resource type="PackedScene" uid="uid://rt54ukhs1ioy" path="res://Prefabs/Parts/BasePart.tscn" id="1_nvyef"]
+[ext_resource type="Texture2D" uid="uid://borbq7t74pmg1" path="res://Textures/Tooth.png" id="2_jhqwb"]
+
+[sub_resource type="GDScript" id="GDScript_jhqwb"]
+script/source = "extends BasePart
+
+func GetName() -> String:
+	return \"Unknowable Seraph Tooth\"
+	
+func GetDescription() -> String:
+	return \"Pulse: Triggers the pulse and end pulse effects of the part directly below it twice.\"
+
+func Pulse():
+	if !owningFrame.frameBottom: return
+	for i in range(2):
+		print(\"Tooth pulse\")
+		if owningFrame.frameBottom.HasPart():
+			owningFrame.frameBottom.containedPart.Pulse()
+		if owningFrame.frameBottom.HasPart():
+			owningFrame.frameBottom.containedPart.EndPulse()
+"
+
+[node name="BasePart" unique_id=764643638 instance=ExtResource("1_nvyef")]
+script = SubResource("GDScript_jhqwb")
+
+[node name="Image" parent="." index="0" unique_id=806060396]
+texture = ExtResource("2_jhqwb")

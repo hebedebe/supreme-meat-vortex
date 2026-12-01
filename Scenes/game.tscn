@@ -1,0 +1,282 @@
+[gd_scene format=3 uid="uid://c2nxn1fn8hi5"]
+
+[ext_resource type="Texture2D" uid="uid://dkdmh4upmr0fg" path="res://Textures/Eyes.png" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://6c6px30wn8pc" path="res://Misc Scripts/game.gd" id="1_i6g32"]
+[ext_resource type="Texture2D" uid="uid://cf7q8qscoa2bd" path="res://Textures/Background.png" id="2_qxrlw"]
+[ext_resource type="Script" uid="uid://uofbxx31jgoa" path="res://Misc Scripts/board.gd" id="3_h4fw4"]
+[ext_resource type="PackedScene" uid="uid://dybb6a7r7k5jg" path="res://Prefabs/Frames/Frame.tscn" id="3_wrm1d"]
+[ext_resource type="FontFile" uid="uid://b37hmj0ijfu1t" path="res://Fonts/needleteeth/Needleteeth Creepy.ttf" id="4_3dryh"]
+[ext_resource type="Script" uid="uid://dkt4v613ui156" path="res://Misc Scripts/mouth.gd" id="5_1l0tm"]
+[ext_resource type="Texture2D" uid="uid://cgnnfl6ueofwq" path="res://Textures/Maw.png" id="5_wowpa"]
+[ext_resource type="PackedScene" uid="uid://bqlqg7ydxmqdm" path="res://Prefabs/Parts/Kidney/Kidney.tscn" id="7_o5yvi"]
+[ext_resource type="PackedScene" uid="uid://bxluusdnm81gc" path="res://Prefabs/Parts/Eyeball/Eyeball.tscn" id="8_rku1e"]
+[ext_resource type="PackedScene" uid="uid://b0ij8nsu88gfl" path="res://Prefabs/Parts/Tooth/Tooth.tscn" id="9_rfjv2"]
+[ext_resource type="PackedScene" uid="uid://swe4r1qj8n2w" path="res://Prefabs/Parts/KidneyStone/KidneyStone.tscn" id="10_1phco"]
+[ext_resource type="AudioStream" uid="uid://dvkitladx2cah" path="res://Audio/heartbeat.wav" id="10_ldgsr"]
+[ext_resource type="PackedScene" uid="uid://dfsc1blabwd24" path="res://Prefabs/Parts/Fingernail/Fingernail.tscn" id="11_1phco"]
+[ext_resource type="PackedScene" uid="uid://dkkw8lfetrf8x" path="res://Prefabs/Parts/Germ/Germ.tscn" id="12_ewbju"]
+[ext_resource type="Shader" uid="uid://b7smiumlf0itr" path="res://Shaders/Vignette.gdshader" id="15_nb51f"]
+[ext_resource type="AudioStream" uid="uid://cxgbx2f8kuxgy" path="res://Audio/meat_hover.wav" id="16_85qyi"]
+[ext_resource type="AudioStream" uid="uid://bhowq7qesn18c" path="res://Audio/Supreme Meat Vortex.mp3" id="16_nnt18"]
+
+[sub_resource type="Curve" id="Curve_o5yvi"]
+_data = [Vector2(0, 0), 0.0, 0.8457442, 0, 1, Vector2(1, 1), 1.5807316, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="GDScript" id="GDScript_o5yvi"]
+script/source = "extends Label
+
+#Round label
+
+func OnRoundUpdated(round: int):
+	text = \"Round %s\" % round
+	
+"
+
+[sub_resource type="GDScript" id="GDScript_rku1e"]
+script/source = "extends Label
+
+#Quota label
+
+var score : int = 0
+var quota : int = 0
+
+func OnScoreUpdated(newScore: int):
+	score = newScore
+	RefreshText()
+	
+func OnQuotaUpdated(newQuota: int):
+	quota = newQuota
+	RefreshText()
+	
+func RefreshText():
+	text = \"Quota: %s / %s\" % [score, quota]
+"
+
+[sub_resource type="GDScript" id="GDScript_ldgsr"]
+script/source = "extends AudioStreamPlayer2D
+
+
+func _on_pulse_pressed() -> void:
+	play()
+"
+
+[sub_resource type="GDScript" id="GDScript_iivbl"]
+script/source = "extends AudioStreamPlayer
+
+
+func Hover():
+	play()
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nnt18"]
+shader = ExtResource("15_nb51f")
+shader_parameter/radius = 0.7690000365275
+shader_parameter/softness = 0.38
+shader_parameter/intensity = 1.42400006764
+shader_parameter/contrast = 3.0
+shader_parameter/vignette_color = Color(0, 1, 0, 1)
+
+[node name="Game" type="Node2D" unique_id=1992342241 groups=["Game"]]
+script = ExtResource("1_i6g32")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=114496448]
+position = Vector2(615.5, 324.25)
+scale = Vector2(2.1596491, 1.8081232)
+texture = ExtResource("1_ebmjs")
+
+[node name="Board" type="Node2D" parent="." unique_id=1898739393]
+position = Vector2(337.975, 320.52)
+scale = Vector2(1.305, 1.305)
+script = ExtResource("3_h4fw4")
+
+[node name="FrameBackground" type="Sprite2D" parent="Board" unique_id=60962049]
+modulate = Color(0.37254903, 0.6431373, 0.64705884, 1)
+position = Vector2(-4.4590454, 0.93878174)
+scale = Vector2(0.22660515, 0.40359032)
+texture = ExtResource("2_qxrlw")
+
+[node name="Frame" parent="Board" unique_id=645925016 node_paths=PackedStringArray("frameRight", "frameBottom", "frameBottomRight") instance=ExtResource("3_wrm1d")]
+position = Vector2(-144.45905, -136.06122)
+frameRight = NodePath("../Frame2")
+frameBottom = NodePath("../Frame6")
+frameBottomRight = NodePath("../Frame4")
+
+[node name="Frame2" parent="Board" unique_id=302305881 node_paths=PackedStringArray("frameRight", "frameBottom", "frameLeft", "frameBottomLeft", "frameBottomRight") instance=ExtResource("3_wrm1d")]
+position = Vector2(-0.4590454, -136.06122)
+frameRight = NodePath("../Frame3")
+frameBottom = NodePath("../Frame4")
+frameLeft = NodePath("../Frame")
+frameBottomLeft = NodePath("../Frame6")
+frameBottomRight = NodePath("../Frame8")
+
+[node name="Frame3" parent="Board" unique_id=1450118477 node_paths=PackedStringArray("frameBottom", "frameLeft", "frameBottomLeft") instance=ExtResource("3_wrm1d")]
+position = Vector2(145.54095, -133.06122)
+frameBottom = NodePath("../Frame8")
+frameLeft = NodePath("../Frame2")
+frameBottomLeft = NodePath("../Frame4")
+
+[node name="Frame4" parent="Board" unique_id=439624370 node_paths=PackedStringArray("frameTop", "frameRight", "frameBottom", "frameLeft", "frameTopLeft", "frameTopRight", "frameBottomLeft", "frameBottomRight") instance=ExtResource("3_wrm1d")]
+position = Vector2(-1.4590454, 0.93878174)
+frameTop = NodePath("../Frame2")
+frameRight = NodePath("../Frame8")
+frameBottom = NodePath("../Frame5")
+frameLeft = NodePath("../Frame6")
+frameTopLeft = NodePath("../Frame")
+frameTopRight = NodePath("../Frame3")
+frameBottomLeft = NodePath("../Frame7")
+frameBottomRight = NodePath("../Frame9")
+
+[node name="Frame5" parent="Board" unique_id=1535458679 node_paths=PackedStringArray("frameTop", "frameRight", "frameLeft", "frameTopLeft", "frameTopRight") instance=ExtResource("3_wrm1d")]
+position = Vector2(0.5409546, 142.93878)
+frameTop = NodePath("../Frame4")
+frameRight = NodePath("../Frame9")
+frameLeft = NodePath("../Frame7")
+frameTopLeft = NodePath("../Frame6")
+frameTopRight = NodePath("../Frame8")
+
+[node name="Frame6" parent="Board" unique_id=1440459133 node_paths=PackedStringArray("frameTop", "frameRight", "frameBottom", "frameTopRight", "frameBottomRight") instance=ExtResource("3_wrm1d")]
+position = Vector2(-147.45905, 5.9387817)
+frameTop = NodePath("../Frame")
+frameRight = NodePath("../Frame4")
+frameBottom = NodePath("../Frame7")
+frameTopRight = NodePath("../Frame2")
+frameBottomRight = NodePath("../Frame5")
+
+[node name="Frame7" parent="Board" unique_id=1469880567 node_paths=PackedStringArray("frameTop", "frameRight", "frameTopRight") instance=ExtResource("3_wrm1d")]
+position = Vector2(-150.45905, 142.93878)
+frameTop = NodePath("../Frame6")
+frameRight = NodePath("../Frame5")
+frameTopRight = NodePath("../Frame4")
+
+[node name="Frame8" parent="Board" unique_id=1777572296 node_paths=PackedStringArray("frameTop", "frameBottom", "frameLeft", "frameTopLeft", "frameBottomLeft") instance=ExtResource("3_wrm1d")]
+position = Vector2(142.54095, 8.938782)
+frameTop = NodePath("../Frame3")
+frameBottom = NodePath("../Frame9")
+frameLeft = NodePath("../Frame4")
+frameTopLeft = NodePath("../Frame2")
+frameBottomLeft = NodePath("../Frame5")
+
+[node name="Frame9" parent="Board" unique_id=1393724062 node_paths=PackedStringArray("frameTop", "frameLeft", "frameTopLeft") instance=ExtResource("3_wrm1d")]
+position = Vector2(139.54095, 142.93878)
+frameTop = NodePath("../Frame8")
+frameLeft = NodePath("../Frame5")
+frameTopLeft = NodePath("../Frame4")
+
+[node name="Parts" type="Node2D" parent="Board" unique_id=1876646611]
+
+[node name="Mouth" type="Node2D" parent="." unique_id=1936861451 node_paths=PackedStringArray("frames")]
+position = Vector2(0, 19)
+script = ExtResource("5_1l0tm")
+frames = [NodePath("Frame"), NodePath("Frame2"), NodePath("Frame3"), NodePath("Frame4")]
+parts = Array[PackedScene]([ExtResource("7_o5yvi"), ExtResource("8_rku1e"), ExtResource("9_rfjv2"), ExtResource("10_1phco"), ExtResource("11_1phco"), ExtResource("12_ewbju")])
+
+[node name="Maw" type="Sprite2D" parent="Mouth" unique_id=1281735659]
+position = Vector2(905.99994, 271.45087)
+scale = Vector2(0.5349531, 0.3392803)
+texture = ExtResource("5_wowpa")
+
+[node name="Frame" parent="Mouth" unique_id=519189411 instance=ExtResource("3_wrm1d")]
+position = Vector2(818, 194)
+
+[node name="Frame2" parent="Mouth" unique_id=1520877313 instance=ExtResource("3_wrm1d")]
+position = Vector2(819, 334)
+
+[node name="Frame3" parent="Mouth" unique_id=1396742111 instance=ExtResource("3_wrm1d")]
+position = Vector2(972, 337)
+
+[node name="Frame4" parent="Mouth" unique_id=2108348914 instance=ExtResource("3_wrm1d")]
+position = Vector2(963, 193)
+
+[node name="MouseLine" type="Line2D" parent="." unique_id=738163533]
+width_curve = SubResource("Curve_o5yvi")
+default_color = Color(1, 1, 0, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Round" type="Label" parent="." unique_id=1994477214]
+offset_left = 763.0
+offset_top = 8.0
+offset_right = 1014.0
+offset_bottom = 59.0
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_outline_size = 13
+theme_override_fonts/font = ExtResource("4_3dryh")
+theme_override_font_sizes/font_size = 64
+text = "Round x"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = SubResource("GDScript_o5yvi")
+
+[node name="Quota" type="Label" parent="." unique_id=292480809]
+offset_left = 765.0
+offset_top = 74.0
+offset_right = 1016.0
+offset_bottom = 142.0
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_outline_size = 13
+theme_override_fonts/font = ExtResource("4_3dryh")
+theme_override_font_sizes/font_size = 64
+text = "Quota: x / x"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = SubResource("GDScript_rku1e")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1696109526]
+
+[node name="Pulse" type="Button" parent="CanvasLayer" unique_id=800812887]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 824.0
+offset_top = 522.0
+offset_right = -195.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.99999994, 0.37450087, 0.07265008, 1)
+theme_override_colors/font_outline_color = Color(0, 1, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("4_3dryh")
+theme_override_font_sizes/font_size = 76
+text = "Pulse
+
+"
+
+[node name="Beat" type="AudioStreamPlayer2D" parent="CanvasLayer/Pulse" unique_id=920427066]
+stream = ExtResource("10_ldgsr")
+volume_db = 12.455
+script = SubResource("GDScript_ldgsr")
+
+[node name="MeatHover" type="AudioStreamPlayer" parent="CanvasLayer/Pulse" unique_id=739982349]
+stream = ExtResource("16_85qyi")
+script = SubResource("GDScript_iivbl")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1645611038]
+material = SubResource("ShaderMaterial_nnt18")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SupremeMeatVortex" type="AudioStreamPlayer2D" parent="." unique_id=1359425684]
+position = Vector2(-14, 10)
+stream = ExtResource("16_nnt18")
+autoplay = true
+parameters/looping = true
+
+[connection signal="QuotaUpdated" from="." to="Quota" method="OnQuotaUpdated"]
+[connection signal="RoundUpdated" from="." to="Round" method="OnRoundUpdated"]
+[connection signal="ScoreUpdated" from="." to="Quota" method="OnScoreUpdated"]
+[connection signal="mouse_entered" from="CanvasLayer/Pulse" to="CanvasLayer/Pulse/MeatHover" method="Hover"]
+[connection signal="pressed" from="CanvasLayer/Pulse" to="." method="Pulse"]
+[connection signal="pressed" from="CanvasLayer/Pulse" to="CanvasLayer/Pulse/Beat" method="_on_pulse_pressed"]

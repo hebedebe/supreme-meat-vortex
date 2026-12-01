@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bqlqg7ydxmqdm"]
+
+[ext_resource type="PackedScene" uid="uid://rt54ukhs1ioy" path="res://Prefabs/Parts/BasePart.tscn" id="1_uhn73"]
+[ext_resource type="Texture2D" uid="uid://bubyv50asmkgf" path="res://Textures/Kidney.png" id="2_j3rg6"]
+
+[sub_resource type="GDScript" id="GDScript_j3rg6"]
+script/source = "extends BasePart
+
+const POINTS_PER_EMPTY_SPACE = 50
+
+func GetName() -> String:
+	return \"Hyperlucid Kidney\"
+
+func GetDescription() -> String:
+	return \"Destroyed: Generates %s points for every cardinally adjacent empty space\" % POINTS_PER_EMPTY_SPACE
+
+func Destroyed():
+	var gameManager : GameManager = get_tree().get_first_node_in_group(\"Game\") 
+	gameManager.AddScore((GetCardinalAdjacentFrames().size() - 
+		GetCardinalAdjacentParts().size()) * POINTS_PER_EMPTY_SPACE)
+"
+
+[node name="BasePart" unique_id=764643638 instance=ExtResource("1_uhn73")]
+script = SubResource("GDScript_j3rg6")
+
+[node name="Image" parent="." index="0" unique_id=806060396]
+position = Vector2(0, -8)
+scale = Vector2(0.1525382, 0.13287286)
+texture = ExtResource("2_j3rg6")

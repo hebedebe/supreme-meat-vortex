@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://rt54ukhs1ioy"]
+
+[ext_resource type="Script" uid="uid://daj2735c2rxia" path="res://Prefabs/Parts/base_part.gd" id="1_3ojnf"]
+[ext_resource type="Texture2D" uid="uid://cgagfyhfk4xwb" path="res://Textures/Lock.png" id="3_1344a"]
+
+[node name="BasePart" type="Node2D" unique_id=764643638]
+script = ExtResource("1_3ojnf")
+
+[node name="Image" type="Sprite2D" parent="." unique_id=806060396]
+scale = Vector2(0.35, 0.35)
+
+[node name="Locked" type="Sprite2D" parent="." unique_id=2027248244]
+position = Vector2(32, -39)
+scale = Vector2(0.14594595, 0.14594595)
+texture = ExtResource("3_1344a")

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://swe4r1qj8n2w"]
+
+[ext_resource type="PackedScene" uid="uid://rt54ukhs1ioy" path="res://Prefabs/Parts/BasePart.tscn" id="1_artje"]
+[ext_resource type="Texture2D" uid="uid://dl45072hs8mqp" path="res://Textures/KidneyStone.png" id="2_0xlh0"]
+
+[sub_resource type="GDScript" id="GDScript_0xlh0"]
+script/source = "extends BasePart
+
+const POINTS_PER_PART = 100
+const POINTS_PER_KIDNEY = 90
+
+func GetName() -> String:
+	return \"Conceptually Disassembled Kidney Stone\"
+
+func GetDescription() -> String:
+	return \"End Pulse: +%s points for every cardinally adjacent part then destroys it, %s if it's a kidney.\" % [POINTS_PER_PART, POINTS_PER_KIDNEY]
+
+func EndPulse():
+	for part in GetCardinalAdjacentParts():
+		if part.GetName() == \"Hyperlucid Kidney\":
+			AddScore(POINTS_PER_KIDNEY)
+		else:
+			AddScore(POINTS_PER_PART)
+		part.Destroy()
+"
+
+[node name="BasePart" unique_id=764643638 instance=ExtResource("1_artje")]
+script = SubResource("GDScript_0xlh0")
+
+[node name="Image" parent="." index="0" unique_id=806060396]
+position = Vector2(-24, 15)
+scale = Vector2(1.07, 1.07)
+texture = ExtResource("2_0xlh0")

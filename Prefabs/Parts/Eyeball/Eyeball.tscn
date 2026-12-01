@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bxluusdnm81gc"]
+
+[ext_resource type="PackedScene" uid="uid://rt54ukhs1ioy" path="res://Prefabs/Parts/BasePart.tscn" id="1_g6d5s"]
+
+[sub_resource type="GDScript" id="GDScript_g6d5s"]
+script/source = "extends BasePart
+
+const DESTROY_CHANCE = 12
+
+func GetName() -> String:
+	return \"Neon Eyeball\"
+
+func GetDescription() -> String:
+	return \"Pulse: Triggers the destroy effects of cardinally adjacent parts. 
+		%s%% chance to destroy itself.\" % DESTROY_CHANCE
+
+func Pulse():
+	print(\"Eyeball pulse\")
+	for part in GetCardinalAdjacentParts():
+		part.Destroyed()
+	if (randi_range(0,100)<DESTROY_CHANCE): Destroy()
+"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_g6d5s"]
+load_path = "res://.godot/imported/Eyeball.png-e123fcc75b926bb230c51a812538b2b9.ctex"
+
+[node name="BasePart" unique_id=764643638 instance=ExtResource("1_g6d5s")]
+script = SubResource("GDScript_g6d5s")
+
+[node name="Image" parent="." index="0" unique_id=806060396]
+texture = SubResource("CompressedTexture2D_g6d5s")

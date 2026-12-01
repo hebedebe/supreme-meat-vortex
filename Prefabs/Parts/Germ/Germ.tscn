@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dkkw8lfetrf8x"]
+
+[ext_resource type="PackedScene" uid="uid://rt54ukhs1ioy" path="res://Prefabs/Parts/BasePart.tscn" id="1_l1twx"]
+[ext_resource type="Texture2D" uid="uid://clkolcgo6pxbe" path="res://Textures/Germ.png" id="2_qp0t8"]
+
+[sub_resource type="GDScript" id="GDScript_l1twx"]
+script/source = "extends BasePart
+
+
+func GetName() -> String:
+	return \"Supercilious Germ\"
+	
+func GetDescription() -> String:
+	return \"End pulse: unlocks all surrounding parts. Subtracts 30 points for each.\"
+
+func EndPulse():
+	for part in GetAdjacentParts():
+		part.SetLocked(false)
+		AddScore(-30)
+"
+
+[node name="BasePart" unique_id=764643638 instance=ExtResource("1_l1twx")]
+script = SubResource("GDScript_l1twx")
+
+[node name="Image" parent="." index="0" unique_id=806060396]
+position = Vector2(9.536743e-07, 3)
+scale = Vector2(0.30689448, 0.267559)
+texture = ExtResource("2_qp0t8")

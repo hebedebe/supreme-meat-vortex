@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dfsc1blabwd24"]
+
+[ext_resource type="PackedScene" uid="uid://rt54ukhs1ioy" path="res://Prefabs/Parts/BasePart.tscn" id="1_d0wme"]
+[ext_resource type="Texture2D" uid="uid://bjdn3ly4q26tr" path="res://Textures/Fingernail.png" id="2_yaina"]
+
+[sub_resource type="GDScript" id="GDScript_d0wme"]
+script/source = "extends BasePart
+
+
+func GetName() -> String:
+	return \"Bad Dream Fingernail\"
+
+func GetDescription() -> String:
+	return \"Pulse: Destroys a random diagonal part and then itself.\"
+
+func Pulse():
+	var adjacentFrames = GetDiagonalAdjacentParts()
+	if !adjacentFrames.is_empty():
+		adjacentFrames.pick_random().Destroy()
+	Destroy()
+	
+"
+
+[node name="BasePart" unique_id=764643638 instance=ExtResource("1_d0wme")]
+script = SubResource("GDScript_d0wme")
+
+[node name="Image" parent="." index="0" unique_id=806060396]
+texture = ExtResource("2_yaina")
